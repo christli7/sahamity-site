@@ -96,10 +96,14 @@
       });
     }
 
-    // Store listings are not live yet.
+    // Live listings open in the page's language; a store without a listing yet says it is coming soon.
     document.querySelectorAll('[data-store]').forEach(function (a) {
       a.addEventListener('click', function (e) {
-        if (a.getAttribute('href') !== '#') return;
+        var href = a.getAttribute('href');
+        if (href !== '#') {
+          if (a.getAttribute('data-store') === 'play') a.href = href.replace(/&hl=\w+$/, '') + '&hl=' + (root.getAttribute('data-lang') === 'id' ? 'id' : 'en');
+          return;
+        }
         e.preventDefault();
         alert(root.getAttribute('data-lang') === 'id' ? 'Segera hadir!' : 'Coming soon!');
       });
