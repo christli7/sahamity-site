@@ -32,6 +32,12 @@ PHONES = {
     't-pulse': 't-pulse',
     't-tech': 't-chart',
     'reactions': 'reactions',
+    'outlook': 'outlook',
+    'portfolio': 'portfolio',
+    'calendar': 'calendar',
+    'radar': 'radar',
+    't-absorption': 't-absorption',
+    't-compare': 't-compare',
 }
 CARDS = {
     'c-outlook': 'outlook',
@@ -44,14 +50,17 @@ CARDS = {
     'c-sectors': 'sectors',
     'c-summary': 'summary',
     'c-profile': 'profile',
+    'c-outlook-list': 'outlook-list',
+    'c-absorption': 'absorption',
+    'c-why': 'why',
 }
 # Cards cut out of a whole screen: the first News card (the tab bar covers its foot, so the crop ends above it).
 # Boxes per theme, because the dark and light captures were taken at different moments and the card sits at a
-# different height (measured on the captures of 12 Nov 2026).
+# different height (measured on the captures of 17 Nov 2026).
 CROPS = {
     'c-feed': ('news-idx', {
-        'dark': {'en': (52, 1715, 1520, 2700), 'id': (52, 1715, 1520, 2655)},
-        'light': {'en': (52, 1521, 1520, 2506), 'id': (52, 1713, 1520, 2653)},
+        'dark': {'en': (52, 1690, 1520, 2700), 'id': (52, 1495, 1520, 2645)},
+        'light': {'en': (52, 1690, 1520, 2700), 'id': (52, 1690, 1520, 2700)},
     }),
 }
 
