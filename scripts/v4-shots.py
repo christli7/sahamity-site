@@ -55,10 +55,11 @@ CARDS = {
     'c-why': 'why',
 }
 # Cards cut out of a whole screen: the first News card (the tab bar covers its foot, so the crop ends above it).
-# Boxes per theme, because the dark and light captures were taken at different moments and the card sits at a
-# different height (measured on the captures of 17 Nov 2026).
+# The source screen is per language (English shows a US story, Indonesian an IDX one), and the boxes are per theme
+# and language, because each capture was taken at a different moment and the card sits at a different height.
+# Re-measure a box whenever its capture is retaken.
 CROPS = {
-    'c-feed': ('news-idx', {
+    'c-feed': ({'en': 'news-us', 'id': 'news-idx'}, {
         'dark': {'en': (52, 1690, 1520, 2700), 'id': (52, 1495, 1520, 2645)},
         'light': {'en': (52, 1690, 1520, 2700), 'id': (52, 1690, 1520, 2700)},
     }),
@@ -91,7 +92,8 @@ def main() -> None:
         for name, cap in CARDS.items():
             save(SRC / lang / 'cards' / f'{cap}.png', OUT / f'{name}-{lang}.webp', 1100)
             light_or_remove(SRC / lang / 'light' / 'cards' / f'{cap}.png', OUT / 'light' / f'{name}-{lang}.webp', 1100)
-        for name, (cap, boxes) in CROPS.items():
+        for name, (caps, boxes) in CROPS.items():
+            cap = caps[lang]
             save(SRC / lang / 'dark' / 'phone' / f'{cap}.png', OUT / f'{name}-{lang}.webp', 1100, boxes['dark'][lang])
             light_or_remove(SRC / lang / 'light' / 'phone' / f'{cap}.png', OUT / 'light' / f'{name}-{lang}.webp', 1100, boxes['light'][lang])
     print('done')
