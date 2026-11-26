@@ -47,12 +47,15 @@
     ]
   }
   </script>
+  <script type="application/ld+json" id="ld-faq">
+  {"@context":"https://schema.org","@type":"FAQPage","inLanguage":"id","mainEntity":[{"@type":"Question","name":"Apa itu Sahamity?","acceptedAnswer":{"@type":"Answer","text":"Aplikasi yang menemukan aksi korporasi saham BEI dan AS (akuisisi, kontrak, buyback, dividen) dalam hitungan menit, menganalisisnya dengan AI, dan menunjukkan reaksi harga, grafik, serta arus dananya di Sahamity Terminal."}},{"@type":"Question","name":"Apakah Sahamity gratis?","acceptedAnswer":{"@type":"Answer","text":"Ya. Paket Gratis berlaku selamanya. Pro menambah lebih banyak berita, analisis lengkap, Prospek penuh, peringatan, dan Sahamity Terminal. Pelanggan baru mendapat uji coba Pro gratis 14 hari."}},{"@type":"Question","name":"Berapa harga Sahamity Pro?","acceptedAnswer":{"@type":"Answer","text":"Rp100.000 per bulan atau Rp1.000.000 per tahun di Indonesia (US$5,59 atau US$55,90 di sebagian besar negara lain). Harga dapat berbeda per toko aplikasi dan negara."}},{"@type":"Question","name":"Bagaimana cara membatalkan langganan?","acceptedAnswer":{"@type":"Answer","text":"Langganan dikelola oleh toko aplikasi. Di Android: Google Play > Pembayaran & langganan. Di iPhone: Pengaturan > nama Anda > Langganan. Batalkan sebelum uji coba berakhir dan Anda tidak membayar apa pun."}},{"@type":"Question","name":"Pasar apa saja yang dicakup?","acceptedAnswer":{"@type":"Answer","text":"Bursa Efek Indonesia (BEI) dan bursa saham AS (NYSE dan NASDAQ), dalam Bahasa Indonesia dan English."}},{"@type":"Question","name":"Seberapa cepat berita muncul?","acceptedAnswer":{"@type":"Answer","text":"Biasanya dalam hitungan menit setelah terbit. Sahamity memantau 100+ sumber berita dan laporan resmi, lalu menyaring dan menganalisis setiap berita sebelum tampil."}},{"@type":"Question","name":"Apakah Sahamity memberi nasihat investasi?","acceptedAnswer":{"@type":"Answer","text":"Tidak. Sahamity menyediakan informasi dan pendukung keputusan, bukan nasihat investasi, dan tidak berizin OJK atau SEC sebagai penasihat investasi. Investasi saham mengandung risiko."}}]}
+  </script>
   <script>(function(){var t;try{t=localStorage.getItem('sahamity.theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';document.documentElement.setAttribute('data-theme',t)})()</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/styles.css?v=572a27ec8f" />
-  <script src="/site.js?v=04704a7907" defer></script>
+  <link rel="stylesheet" href="/styles.css?v=0faaa4637c" />
+  <script src="/site.js?v=81a73e3767" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#markets"><span lang="id">Lewati ke konten</span><span lang="en">Skip to content</span></a>
@@ -632,6 +635,7 @@
             <div class="price"><span lang="id">Rp100.000</span><span lang="en">US$5.59</span> <small><span lang="id">/ bulan</span><span lang="en">/ month</span></small></div>
             <div class="alt-price"><span lang="id">US$5,59 per bulan di sebagian besar negara selain Indonesia</span><span lang="en">Rp100.000 a month in Indonesia</span></div>
             <div class="sub"><span lang="id">Batalkan kapan saja</span><span lang="en">Cancel anytime</span></div>
+            <div class="trial-tag"><span lang="id">Gratis 14 hari untuk pelanggan baru</span><span lang="en">14 days free for new subscribers</span></div>
             <ul>
               <li><b><span lang="id">5X lebih banyak berita setiap 1 menit</span><span lang="en">5X more news every 1 minute</span></b></li>
               <li><span lang="id">Analisis AI dan trading eksklusif</span><span lang="en">Exclusive AI and trading analysis</span></li>
@@ -648,6 +652,7 @@
             <div class="price"><span lang="id">Rp1.000.000</span><span lang="en">US$55.90</span> <small><span lang="id">/ tahun</span><span lang="en">/ year</span></small></div>
             <div class="alt-price"><span lang="id">US$55,90 per tahun di sebagian besar negara selain Indonesia</span><span lang="en">Rp1.000.000 a year in Indonesia</span></div>
             <div class="sub"><span lang="id">≈ Rp83.300 / bulan · hemat 17%</span><span lang="en">≈ US$4.66 / month · save 17%</span></div>
+            <div class="trial-tag"><span lang="id">Gratis 14 hari untuk pelanggan baru</span><span lang="en">14 days free for new subscribers</span></div>
             <ul>
               <li><b><span lang="id">5X lebih banyak berita setiap 1 menit</span><span lang="en">5X more news every 1 minute</span></b></li>
               <li><span lang="id">Analisis AI dan trading eksklusif</span><span lang="en">Exclusive AI and trading analysis</span></li>
@@ -660,9 +665,41 @@
             </ul>
           </div>
         </div>
-        <p class="plans-note reveal"><span lang="id">Harga dapat berbeda per toko aplikasi dan negara.</span><span lang="en">Prices may vary by app store and country.</span></p>
+        <p class="plans-note reveal"><span lang="id">Pelanggan baru mendapat uji coba Pro gratis 14 hari, satu kali per Apple ID atau akun Google. Batalkan sebelum uji coba berakhir dan Anda tidak membayar apa pun. Harga dapat berbeda per toko aplikasi dan negara.</span><span lang="en">New subscribers get a 14-day free Pro trial, one per Apple ID or Google account. Cancel before it ends and you pay nothing. Prices may vary by app store and country.</span></p>
       </div>
     </section>
+
+    <!-- faq:start -->
+    <section id="faq" data-name-id="Tanya jawab" data-name-en="FAQ">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <span class="kicker"><span lang="id">Tanya jawab</span><span lang="en">FAQ</span></span>
+          <h2><span lang="id">Pertanyaan yang <span class="grad">sering diajukan.</span></span><span lang="en">Common <span class="grad">questions.</span></span></h2>
+        </div>
+        <div class="faq reveal">
+          <div lang="id">
+            <details class="faq-item"><summary>Apa itu Sahamity?</summary><p>Aplikasi yang menemukan aksi korporasi saham BEI dan AS (akuisisi, kontrak, buyback, dividen) dalam hitungan menit, menganalisisnya dengan AI, dan menunjukkan reaksi harga, grafik, serta arus dananya di Sahamity Terminal.</p></details>
+            <details class="faq-item"><summary>Apakah Sahamity gratis?</summary><p>Ya. Paket Gratis berlaku selamanya. Pro menambah lebih banyak berita, analisis lengkap, Prospek penuh, peringatan, dan Sahamity Terminal. Pelanggan baru mendapat uji coba Pro gratis 14 hari.</p></details>
+            <details class="faq-item"><summary>Berapa harga Sahamity Pro?</summary><p>Rp100.000 per bulan atau Rp1.000.000 per tahun di Indonesia (US$5,59 atau US$55,90 di sebagian besar negara lain). Harga dapat berbeda per toko aplikasi dan negara.</p></details>
+            <details class="faq-item"><summary>Bagaimana cara membatalkan langganan?</summary><p>Langganan dikelola oleh toko aplikasi. Di Android: Google Play &gt; Pembayaran &amp; langganan. Di iPhone: Pengaturan &gt; nama Anda &gt; Langganan. Batalkan sebelum uji coba berakhir dan Anda tidak membayar apa pun.</p></details>
+            <details class="faq-item"><summary>Pasar apa saja yang dicakup?</summary><p>Bursa Efek Indonesia (BEI) dan bursa saham AS (NYSE dan NASDAQ), dalam Bahasa Indonesia dan English.</p></details>
+            <details class="faq-item"><summary>Seberapa cepat berita muncul?</summary><p>Biasanya dalam hitungan menit setelah terbit. Sahamity memantau 100+ sumber berita dan laporan resmi, lalu menyaring dan menganalisis setiap berita sebelum tampil.</p></details>
+            <details class="faq-item"><summary>Apakah Sahamity memberi nasihat investasi?</summary><p>Tidak. Sahamity menyediakan informasi dan pendukung keputusan, bukan nasihat investasi, dan tidak berizin OJK atau SEC sebagai penasihat investasi. Investasi saham mengandung risiko.</p></details>
+          </div>
+          <div lang="en">
+            <details class="faq-item"><summary>What is Sahamity?</summary><p>An app that finds corporate actions on IDX and US stocks (acquisitions, contracts, buybacks, dividends) within minutes, analyses them with AI, and shows the price reaction, the chart and the money flow in Sahamity Terminal.</p></details>
+            <details class="faq-item"><summary>Is Sahamity free?</summary><p>Yes. The Free plan is free forever. Pro adds more news, full analysis, the full Outlook, alerts and Sahamity Terminal. New subscribers get a 14-day free Pro trial.</p></details>
+            <details class="faq-item"><summary>How much is Sahamity Pro?</summary><p>US$5.59 a month or US$55.90 a year in most countries (Rp100.000 or Rp1.000.000 in Indonesia). Prices may vary by app store and country.</p></details>
+            <details class="faq-item"><summary>How do I cancel?</summary><p>Subscriptions are managed by the app store. On Android: Google Play &gt; Payments &amp; subscriptions. On iPhone: Settings &gt; your name &gt; Subscriptions. Cancel before the trial ends and you pay nothing.</p></details>
+            <details class="faq-item"><summary>Which markets are covered?</summary><p>The Indonesia Stock Exchange (IDX) and US exchanges (NYSE and NASDAQ), in Indonesian and English.</p></details>
+            <details class="faq-item"><summary>How fast does news appear?</summary><p>Usually within minutes of publication. Sahamity watches 100+ news sources and official filings, then screens and analyses each story before it appears.</p></details>
+            <details class="faq-item"><summary>Does Sahamity give investment advice?</summary><p>No. Sahamity provides information and decision support, not investment advice, and is not licensed by OJK or the SEC as an investment adviser. Investing in stocks involves risk.</p></details>
+          </div>
+        </div>
+        <p class="faq-more reveal"><span lang="id">Baca juga <a href="/panduan/">panduan saham</a> dan <a href="/support/">bantuan</a>.</span><span lang="en">See also the <a href="/panduan/">stock guides</a> and <a href="/support/">support</a>.</span></p>
+      </div>
+    </section>
+    <!-- faq:end -->
 
     <!-- ───── Finale ───── -->
     <section class="finale" id="download" data-name-id="Unduh" data-name-en="Download">
@@ -679,6 +716,7 @@
               <svg width="24" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9-.1 0-2.7-1-2.7-4.1ZM13.9 5c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.1.1 2.3-.6 3-1.5Z"/></svg>
               <span><small><span lang="id">Unduh di</span><span lang="en">Download on the</span></small>App Store</span>
             </a></div>
+        <p class="trial-line"><span lang="id">Coba Pro gratis selama 14 hari.</span><span lang="en">Try Pro free for 14 days.</span></p>
       </div>
     </section>
   </main>
@@ -702,6 +740,7 @@
           <a href="/disclaimer/"><span lang="id">Penafian investasi</span><span lang="en">Investment disclaimer</span></a>
           <a href="/data-sources/"><span lang="id">Sumber data</span><span lang="en">Data sources</span></a>
           <a href="/delete-account/"><span lang="id">Hapus akun</span><span lang="en">Delete account</span></a>
+          <a href="/panduan/"><span lang="id">Panduan</span><span lang="en">Guides</span></a>
           <a href="/support/"><span lang="id">Bantuan</span><span lang="en">Support</span></a>
           <a href="mailto:sahamity00@gmail.com">sahamity00@gmail.com</a>
         </nav>

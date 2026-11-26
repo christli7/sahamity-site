@@ -1,7 +1,8 @@
 /**
  * Generates /privacy/, /terms/, /disclaimer/ and /data-sources/ from the app's legal text,
  * so the website and the app always say the same thing, and /support/ from support-content.ts.
- * Also refreshes the asset versions on every page and writes sitemap.xml and robots.txt.
+ * Also writes the home page FAQ and /panduan/ (guides) from guides-content.ts, refreshes the asset
+ * versions on every page and writes sitemap.xml and robots.txt.
  *
  *   npx tsx scripts/build-legal.ts
  */
@@ -10,6 +11,7 @@ import { mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { LEGAL_CONTACT, LEGAL_DOCS, LEGAL_UPDATED, legalDocument, type LegalDocument } from '../../mobile/src/legal/content';
+import { FAQ, GUIDES, GUIDES_INDEX, GUIDES_UPDATED, TRIAL, type Lang } from './guides-content';
 import { SUPPORT_EMAIL, support } from './support-content';
 
 const site = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -80,9 +82,47 @@ const stamped = readFileSync(path.join(site, 'index.html'), 'utf8')
   // Link previews are cached by URL (Facebook, X, WhatsApp), so a new image needs a new address.
   .replace(/\/og-image\.jpg(\?v=[^"]*)?"/g, () => `/og-image.jpg?v=${fingerprint([path.join(site, 'og-image.jpg')])}"`)
   .replace(/<html\b([^>]*?)(\s+data-shots="[^"]*")?>/, (_, attrs: string) => `<html${attrs} data-shots="${fingerprint(shots)}">`);
-writeFileSync(path.join(site, 'index.html'), stamped);
 
-const index = stamped;
+// Home page FAQ: the visible answers in both languages, and the same questions for search engines (Indonesian,
+// the page's default language). Both are rewritten on every build, so guides-content.ts is the only source.
+const faqItems = (lang: Lang) =>
+  FAQ[lang].map((f) => `<details class="faq-item"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('\n            ');
+const faqSection = `<!-- faq:start -->
+    <section id="faq" data-name-id="Tanya jawab" data-name-en="FAQ">
+      <div class="wrap">
+        <div class="section-head center reveal">
+          <span class="kicker"><span lang="id">Tanya jawab</span><span lang="en">FAQ</span></span>
+          <h2><span lang="id">Pertanyaan yang <span class="grad">sering diajukan.</span></span><span lang="en">Common <span class="grad">questions.</span></span></h2>
+        </div>
+        <div class="faq reveal">
+          <div lang="id">
+            ${faqItems('id')}
+          </div>
+          <div lang="en">
+            ${faqItems('en')}
+          </div>
+        </div>
+        <p class="faq-more reveal"><span lang="id">Baca juga <a href="/panduan/">panduan saham</a> dan <a href="/support/">bantuan</a>.</span><span lang="en">See also the <a href="/panduan/">stock guides</a> and <a href="/support/">support</a>.</span></p>
+      </div>
+    </section>
+    <!-- faq:end -->`;
+const faqLd = `<script type="application/ld+json" id="ld-faq">
+  ${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    inLanguage: 'id',
+    mainEntity: FAQ.id.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  })}
+  </script>`;
+const withFaq = stamped
+  .replace(/<!-- faq:start -->[\s\S]*?<!-- faq:end -->/, () => faqSection)
+  .replace(
+    /(<script type="application\/ld\+json" id="ld-home">[\s\S]*?<\/script>)(\s*<script type="application\/ld\+json" id="ld-faq">[\s\S]*?<\/script>)?/,
+    (_, home: string) => `${home}\n  ${faqLd}`,
+  );
+writeFileSync(path.join(site, 'index.html'), withFaq);
+
+const index = withFaq;
 const head = index.slice(0, index.indexOf('<main>'));
 const foot = index.slice(index.indexOf('</main>') + '</main>'.length);
 
@@ -105,7 +145,7 @@ function subpage(html: string, slug: string, title: string, description: string)
     .replace(/<meta property="og:url" content="[^"]*"/, `<meta property="og:url" content="${url}"`)
     .replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${url}"`)
     // The site and app details describe the home page only.
-    .replace(/\s*<script type="application\/ld\+json" id="ld-home">[\s\S]*?<\/script>/, '')
+    .replace(/\s*<script type="application\/ld\+json" id="ld-(home|faq)">[\s\S]*?<\/script>/g, '')
     // No first-visit picker on these pages; nav section links point home.
     .replace(/<div class="langpick"[\s\S]*?<\/div>\s*<\/div>\s*<\/div>/, '')
     .replace(/href="#(markets|how|tour|terminal|pricing|download)"/g, 'href="/#$1"');
@@ -145,9 +185,84 @@ mkdirSync(path.join(site, 'support'), { recursive: true });
 writeFileSync(path.join(site, 'support', 'index.html'), supportPage);
 console.log('wrote /support/');
 
+// Guides: /panduan/ lists them, /panduan/<slug>/ explains one term, in both languages, ending with the trial and
+// the store buttons (the same ones as the home page's download section).
+const storeCta = index.match(/<section class="finale"[\s\S]*?(<div class="cta">[\s\S]*?<\/a><\/div>)/)?.[1];
+if (!storeCta) throw new Error('index.html: the download section has no store buttons');
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const BULAN = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+const [gy, gm, gd] = GUIDES_UPDATED.split('-').map(Number) as [number, number, number];
+const updatedOn = { id: `${gd} ${BULAN[gm - 1]} ${gy}`, en: `${gd} ${MONTHS[gm - 1]} ${gy}` };
+const guideCta = `<div class="card guide-cta">
+      <h2><span lang="id">Pantau semuanya di Sahamity</span><span lang="en">Follow it all in Sahamity</span></h2>
+      <p><span lang="id">${esc(TRIAL.id)}</span><span lang="en">${esc(TRIAL.en)}</span></p>
+      ${storeCta}
+    </div>`;
+const guideLinks = (lang: Lang, except?: string) =>
+  GUIDES.filter((g) => g.slug !== except)
+    .map((g) => `<a class="card guide-link" href="/panduan/${g.slug}/"><h2>${esc(g[lang].title)}</h2><p>${esc(g[lang].description)}</p></a>`)
+    .join('\n      ');
+const articleLd = (slug: string, title: string, description: string) =>
+  `<script type="application/ld+json">${JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: title,
+    description,
+    inLanguage: 'id',
+    datePublished: GUIDES_UPDATED,
+    dateModified: GUIDES_UPDATED,
+    mainEntityOfPage: `https://sahamity.com/panduan/${slug}/`,
+    author: { '@type': 'Organization', name: 'Sahamity', url: 'https://sahamity.com/' },
+    publisher: { '@type': 'Organization', name: 'Sahamity', logo: { '@type': 'ImageObject', url: 'https://sahamity.com/logo.png' } },
+  })}</script>\n</head>`;
+
+for (const g of GUIDES) {
+  const lang = (l: Lang) =>
+    `<div lang="${l}"><h1>${esc(g[l].title)}</h1><p class="updated">${l === 'id' ? 'Diperbarui' : 'Updated'} ${updatedOn[l]}</p>${body(g[l])}</div>`;
+  const main = `<main class="legal guide"><div class="wrap">
+    <a class="kicker" href="/panduan/"><span lang="id">Panduan Sahamity</span><span lang="en">Sahamity guides</span></a>
+    ${lang('id')}
+    ${lang('en')}
+    ${guideCta}
+    <div class="guide-more">
+      <h2><span lang="id">Panduan lainnya</span><span lang="en">More guides</span></h2>
+      <div lang="id">${guideLinks('id', g.slug)}</div>
+      <div lang="en">${guideLinks('en', g.slug)}</div>
+    </div>
+  </div></main>`;
+  const description = snippet(g.id.description);
+  const page = subpage(head + main + foot, `panduan/${g.slug}`, `${g.id.title} — Sahamity`, description).replace(
+    '</head>',
+    articleLd(g.slug, g.id.title, description),
+  );
+  mkdirSync(path.join(site, 'panduan', g.slug), { recursive: true });
+  writeFileSync(path.join(site, 'panduan', g.slug, 'index.html'), page);
+  console.log(`wrote /panduan/${g.slug}/`);
+}
+const guidesIndex = subpage(
+  head +
+    `<main class="legal guide"><div class="wrap">
+    <span class="kicker">Sahamity</span>
+    <div lang="id"><h1>${esc(GUIDES_INDEX.id.title)}</h1><p class="intro">${esc(GUIDES_INDEX.id.intro)}</p>
+      ${guideLinks('id')}
+    </div>
+    <div lang="en"><h1>${esc(GUIDES_INDEX.en.title)}</h1><p class="intro">${esc(GUIDES_INDEX.en.intro)}</p>
+      ${guideLinks('en')}
+    </div>
+    ${guideCta}
+  </div></main>` +
+    foot,
+  'panduan',
+  'Panduan saham: ARA ARB, HAKA HAKI, aksi korporasi, buyback — Sahamity',
+  GUIDES_INDEX.id.description,
+);
+mkdirSync(path.join(site, 'panduan'), { recursive: true });
+writeFileSync(path.join(site, 'panduan', 'index.html'), guidesIndex);
+console.log('wrote /panduan/');
+
 // Search engines: every page (submitted in Search Console), and robots.txt pointing to it.
 // Cloudflare puts its content-signal notes on top of this robots.txt.
-const urls = ['', ...LEGAL_DOCS.map((slug) => `${slug}/`), 'support/'];
+const urls = ['', ...LEGAL_DOCS.map((slug) => `${slug}/`), 'support/', 'panduan/', ...GUIDES.map((g) => `panduan/${g.slug}/`)];
 const entries = urls.map((u) => `  <url><loc>https://sahamity.com/${u}</loc></url>`).join('\n');
 writeFileSync(
   path.join(site, 'sitemap.xml'),

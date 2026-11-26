@@ -12,6 +12,8 @@
       b.setAttribute('aria-pressed', String(b.getAttribute('data-set-lang') === lang));
     });
     if (remember) { try { localStorage.setItem(KEY, lang); } catch (e) {} }
+    // Store links carry the page's language.
+    document.querySelectorAll('[data-store]').forEach(function (b) { if (b.retag) b.retag(); });
   }
 
   // Theme: the head script sets it before first paint; the app screenshots follow it.
@@ -97,11 +99,33 @@
     }
 
     // Live listings open in the page's language; a store without a listing yet says it is coming soon.
+    // Each link is tagged with where on the site it was clicked (the section, or the page on guide pages), so the
+    // stores can count installs from the website: Google Play reads utm_* from `referrer` (Play Console, Acquisition),
+    // the App Store reads `ct` (App Analytics, Campaigns; it also needs the provider token in data-pt).
+    var storeBase = {};
+    function tagStore(a) {
+      var store = a.getAttribute('data-store');
+      if (!(store in storeBase)) storeBase[store] = a.getAttribute('href');
+      var base = storeBase[store];
+      if (!base || base === '#') return;
+      var section = a.closest('section[id]');
+      var place = section ? section.id : location.pathname.replace(/^\/|\/$/g, '').replace(/\//g, '-') || 'home';
+      var lang = root.getAttribute('data-lang') === 'id' ? 'id' : 'en';
+      var url = base.split('&')[0].split('#')[0];
+      if (store === 'play') {
+        url += '&hl=' + lang + '&referrer=' + encodeURIComponent('utm_source=sahamity.com&utm_medium=website&utm_campaign=' + place);
+      } else {
+        var pt = a.getAttribute('data-pt');
+        url = url.split('?')[0] + '?mt=8&ct=' + encodeURIComponent('web-' + place) + (pt ? '&pt=' + encodeURIComponent(pt) : '');
+      }
+      a.href = url;
+    }
     document.querySelectorAll('[data-store]').forEach(function (a) {
+      a.retag = function () { tagStore(a); };
+      tagStore(a);
       a.addEventListener('click', function (e) {
-        var href = a.getAttribute('href');
-        if (href !== '#') {
-          if (a.getAttribute('data-store') === 'play') a.href = href.replace(/&hl=\w+$/, '') + '&hl=' + (root.getAttribute('data-lang') === 'id' ? 'id' : 'en');
+        if (a.getAttribute('href') !== '#') {
+          tagStore(a);
           return;
         }
         e.preventDefault();
